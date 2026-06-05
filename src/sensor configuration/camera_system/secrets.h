@@ -4,8 +4,18 @@
 #include <Arduino.h>
 
 // --- 1. CREDENTIALS ---
-const char* ssid = "Redmi Note 10";
-const char* password = "200170201635";
+struct WiFiCredential {
+    const char* ssid;
+    const char* password;
+};
+
+const WiFiCredential wifiNetworks[] = {
+    {"Redmi Note 10", "200170201635"}, // Network 1
+    {"Suvini", "suvini12345678"},        // Network 2
+    {"WiFi_Network_3", "Password_3"},  // Network 3
+    {"WiFi_Network_4", "Password_4"}   // Network 4
+};
+const int wifiNetworkCount = sizeof(wifiNetworks) / sizeof(wifiNetworks[0]);
 const char* botToken = "8453673141:AAHxgehOW__-7LuVvlmm7xqpEcW9zXRj3QA";
 const char* chatId = "1681826822";
 const char* aws_endpoint = "a141eqbs4ue48l-ats.iot.eu-north-1.amazonaws.com";
